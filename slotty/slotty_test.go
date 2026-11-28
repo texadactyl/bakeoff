@@ -14,9 +14,9 @@ func TestAddOperands(t *testing.T) {
 		rhs  frames.Operand
 		want frames.Operand
 	}{
-		{"int overflow", doIadd, frames.NewOpInt(math.MaxInt32, 1), frames.NewOpInt(1, 1), frames.NewOpInt(math.MinInt32, 1)},
-		{"long overflow", doLadd, frames.NewOpInt(math.MaxInt64, 2), frames.NewOpInt(1, 2), frames.NewOpInt(math.MinInt64, 2)},
-		{"float", doFadd, frames.NewOpFloat32(1.5), frames.NewOpFloat32(2.5), frames.NewOpFloat32(4)},
+		{"int overflow", doIadd, frames.SetOpInt64(math.MaxInt32, 1), frames.SetOpInt64(1, 1), frames.SetOpInt64(math.MinInt32, 1)},
+		{"long overflow", doLadd, frames.SetOpInt64(math.MaxInt64, 2), frames.SetOpInt64(1, 2), frames.SetOpInt64(math.MinInt64, 2)},
+		{"float", doFadd, frames.SetOpFloat32(1.5), frames.SetOpFloat32(2.5), frames.SetOpFloat32(4)},
 		{"double", doDadd, frames.NewOpFloat64(1.5), frames.NewOpFloat64(2.5), frames.NewOpFloat64(4)},
 	}
 	for _, tt := range tests {
