@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-func TestNewOpInt(t *testing.T) {
+func TestSetOpInt(t *testing.T) {
 	tests := []struct {
 		name       string
 		value      int64
@@ -25,19 +25,19 @@ func TestNewOpInt(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			slot := SetOpInt64(tt.value, 2)
 			if slot != (Operand{Int: tt.value, Cat: 2}) {
-				t.Fatalf("NewOpInt(%d, 2) = %+v", tt.value, slot)
+				t.Fatalf("SetOpInt(%d, 2) = %+v", tt.value, slot)
 			}
-			if got := GetInt64(slot); got != tt.value {
-				t.Errorf("GetInt64 = %d, want %d", got, tt.value)
+			if got := GetOpInt64(slot); got != tt.value {
+				t.Errorf("GetOpInt64 = %d, want %d", got, tt.value)
 			}
-			if got := GetInt32(slot); got != tt.int32Value {
-				t.Errorf("GetInt32 = %d, want %d", got, tt.int32Value)
+			if got := GetOpInt32(slot); got != tt.int32Value {
+				t.Errorf("GetOpInt32 = %d, want %d", got, tt.int32Value)
 			}
-			if got := GetInt16(slot); got != tt.int16Value {
-				t.Errorf("GetInt16 = %d, want %d", got, tt.int16Value)
+			if got := GetOpInt16(slot); got != tt.int16Value {
+				t.Errorf("GetOpInt16 = %d, want %d", got, tt.int16Value)
 			}
-			if got := GetInt8(slot); got != tt.int8Value {
-				t.Errorf("GetInt8 = %d, want %d", got, tt.int8Value)
+			if got := GetOpInt8(slot); got != tt.int8Value {
+				t.Errorf("GetOpInt8 = %d, want %d", got, tt.int8Value)
 			}
 		})
 	}
@@ -46,11 +46,11 @@ func TestNewOpInt(t *testing.T) {
 func TestFloatOperands(t *testing.T) {
 	values := []float64{0, math.Copysign(0, -1), 1.25, -42.5, math.Inf(1), math.Inf(-1), math.NaN()}
 	for _, value := range values {
-		slot := NewOpFloat64(value)
-		if slot.Int != 0 || slot.Ref != nil || slot.Cat != 2 || math.Float64bits(GetFloat64(slot)) != math.Float64bits(value) {
-			t.Errorf("NewOpFloat64(%v) = %+v", value, slot)
+		slot := SetOpFloat64(value)
+		if slot.Int != 0 || slot.Ref != nil || slot.Cat != 2 || math.Float64bits(GetOpFloat64(slot)) != math.Float64bits(value) {
+			t.Errorf("SetOpFloat64(%v) = %+v", value, slot)
 		}
-		if got, want := math.Float32bits(GetFloat32(slot)), math.Float32bits(float32(value)); got != want {
+		if got, want := math.Float32bits(GetOpFloat32(slot)), math.Float32bits(float32(value)); got != want {
 			t.Errorf("GetFloat32(%v) bits = %x, want %x", value, got, want)
 		}
 	}
@@ -59,17 +59,17 @@ func TestFloatOperands(t *testing.T) {
 		if slot.Int != 0 || slot.Ref != nil || slot.Cat != 1 || math.Float64bits(slot.Flt) != math.Float64bits(float64(value)) {
 			t.Errorf("SetOpFloat32(%v) = %+v", value, slot)
 		}
-		if got := math.Float32bits(GetFloat32(slot)); got != math.Float32bits(value) {
+		if got := math.Float32bits(GetOpFloat32(slot)); got != math.Float32bits(value) {
 			t.Errorf("GetFloat32(SetOpFloat32(%v)) bits = %x", value, got)
 		}
 	}
 }
 
-func TestNewOpObj(t *testing.T) {
+func TestSetOpObj(t *testing.T) {
 	for _, obj := range []*object.Object{nil, {}} {
 		slot := SetOpObj(obj)
-		if slot != (Operand{Ref: obj, Cat: 1}) || GetObject(slot) != obj {
-			t.Errorf("SetOpObj(%p) = %+v; GetObject = %p", obj, slot, GetObject(slot))
+		if slot != (Operand{Ref: obj, Cat: 1}) || GetOpObj(slot) != obj {
+			t.Errorf("SetOpObj(%p) = %+v; GetOpObj = %p", obj, slot, GetOpObj(slot))
 		}
 	}
 }
