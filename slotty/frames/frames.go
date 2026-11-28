@@ -13,8 +13,8 @@ type Frame struct {
 	ClName       string      // class name
 	Meth         []byte      // bytecode of method
 	CP           interface{} // will hold a *classloader.CPool (constant pool ptr) but due to circularity must be done this way
-	Locals       []Slot      // local variables
-	OpStack      []Slot      // operand stack
+	Locals       []Operand   // local variables
+	OpStack      []Operand   // operand stack
 	TOS          int         // top of the operand stack
 	PC           int         // program counter (index into the bytecode of the method)
 	Ftype        byte        // type of method in frame: 'J' = java, 'G' = Golang, 'N' = native
